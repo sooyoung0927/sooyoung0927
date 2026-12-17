@@ -60,7 +60,7 @@ stack  : Java · Spring Boot · JPA · MySQL · Redis · Docker · AWS
 |---|---|
 | 🎓 Education | 을지대학교 의료IT학과 (2027.02 졸업예정) |
 | 🦁 Activity | 멋쟁이사자처럼 13기 · 14기 |
-| 📜 Certificate | SQLD · 컴퓨터활용능력 2급 |
+| 📜 Certificate | SQLD · 정보처리기사 · 컴퓨터활용능력 2급 · ITQ |
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:7ec961&height=100&section=footer" width="100%" />
