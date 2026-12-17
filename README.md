@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:7ec961&height=220&section=header&text=Lim%20Soo%20Young&fontSize=60&fontColor=ffffff&desc=Backend%20Developer%20%C2%B7%20Java%20%C2%B7%20Spring%20Boot&descSize=18&descAlignY=60" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:7ec961&height=220&section=header&text=Lim%20Soo%20Young&fontSize=60&fontColor=ffffff&fontAlignY=38&desc=Backend%20Developer%20%C2%B7%20Java%20%C2%B7%20Spring%20Boot&descSize=18&descAlignY=65" width="100%" />
+<br>
+<br>
 
 ### `$ whoami → Backend Developer`
 
@@ -8,9 +10,11 @@
 ![TOEIC](https://img.shields.io/badge/TOEIC-895-7ec961?style=flat-square)
 ![SQLD](https://img.shields.io/badge/SQLD-Certified-7ec961?style=flat-square)
 
-[![Blog](https://img.shields.io/badge/TECH_BLOG-Just_keep_coding-161b22?style=for-the-badge&logo=tistory&logoColor=white)](https://super-developer-sy.tistory.com)
+[![Blog](https://img.shields.io/badge/TECH_BLOG-Just_keep_coding-161b22?style=for-the-badge&logo=tistory&logoColor=white&labelColor=FF5A4A)](https://super-developer-sy.tistory.com)
 
 </div>
+<br>
+<br>
 
 ## `$ cat about.md`
 
@@ -23,6 +27,8 @@ role   : Backend Developer @ NplusLab
 focus  : 인증/인가 · 결제/주문 · 성능 개선 · 모니터링
 stack  : Java · Spring Boot · JPA · MySQL · Redis · Docker · AWS
 ```
+<br>
+<br>
 
 ## `$ ls skills/`
 
@@ -33,34 +39,95 @@ stack  : Java · Spring Boot · JPA · MySQL · Redis · Docker · AWS
 <img src="https://skillicons.dev/icons?i=git,github,idea,notion" />
 
 </div>
+<br>
+<br>
 
 ## `$ git log --projects`
 
-### 🏙️ [MomoCity](https://github.com/MoMoFighters/BACK-Fighters) — 게이미피케이션 학습 플랫폼(LXP)
-`2026.05 ~ 2026.07` · 7인 팀 (BE 5, FE 2) · BE PM
+### 🏙️ [MomoCity](https://github.com/MoMoFighters/BACK-Fighters)
+`Java` · `Spring Boot` · `JPA` · `MySQL` · `Redis` · `AWS` · `Docker` · `GitHub Actions`
 
-- 인증/인가, 유저, 상점, 주문 도메인 담당
-- JWT + Redis 기반 토큰 관리, 카카오·구글·네이버 소셜 로그인
-- 강사 일괄 승인을 벌크 UPDATE로 재설계해 **쿼리 수 70~98% 감소**
-- 팀 로깅·메트릭 기준 수립
+> 게임 요소를 더해 학습을 이어가게 하는 학습 플랫폼(LXP)  
+> 2026.05 ~ 2026.07 · FE 2명, BE 5명
 
-### 🦒 [Ohgiraffer](https://github.com/Ohgiraffer/Ohgiraffer_BE) — 부트캠프 운영 그룹웨어
-`Java 17` · `Spring Boot` · `Redis` · `Docker`
+- 강의 수강, 포인트, 상점, 구독 결제, 관리자 기능 제공
+- **담당** : BE PM / 인증·인가, 유저, 상점, 주문, 결제
+
+**주요 작업**
+- **인증·인가** : JWT + Redis 기반 토큰 관리, 카카오·구글·네이버 소셜 로그인
+- **결제 안정성** : PortOne 웹훅과 Redis 분산 락으로 중복 확정 방지
+- **강사 일괄 승인 개선** : 벌크 UPDATE로 재설계해 쿼리 수 70~98% 감소, p95 55% 감소
+- **관리자 회원 목록 개선** : Redis 캐싱으로 p95 약 70ms → 54ms
+- **배포 구조 개선** : 서버 직접 빌드를 ECR 이미지 pull 방식으로 전환해 롤백 가능하게 변경
+- **관측 기준 수립** : 팀 로깅·메트릭 기준 정의
+
+<hr>
+
+### 🦒 [Campflow](https://github.com/Ohgiraffer/Ohgiraffer_BE)
+`Java 17` · `Spring Boot` · `JPA` · `MySQL` · `Redis` · `AWS` · `Docker` · `GitHub Actions`
+
+> 여러 도구에 흩어진 부트캠프 운영 업무를 한곳에서 처리하는 그룹웨어  
+> 2026.07 ~ 2026.08 · FE 2명, BE 5명
 
 - 출결, 결재, 상담, 평가, 알림, 챗봇 등 운영 기능 통합
+- **담당** : 인증·인가, 사용자, 부트캠프 설정, 출결, 상담, 공통 인프라, 배포
+
+**주요 작업**
+- **보안 아키텍처 설계** : STRIDE로 위협을 식별하고 DREAD로 우선순위를 정해 설계, CIA Triad로 결과 점검
+- **보안 적용** : AAA(인증·인가·감사) 기반 접근 통제, 비밀번호 bcrypt 해시, 민감정보 AES-128 암호화
+- **인증 정책** : 1일 1로그인, 로그인 5회 실패 시 15분 계정 잠금
+- **사용자 일괄 등록** : 구글 시트 URL로 행별 검증과 미리보기 후 등록
+- **출결·상담** : 캐싱 기반 출결 대시보드, AI 상담 요약, 미처리 상담 자동 취소
+- **배포·관측** : 개발 전에 자동 배포 구조를 먼저 구축, Prometheus·Loki·Grafana 모니터링
+
+<hr>
 
 ### 🔨 [Tukk-Tak](https://github.com/Tukk-Tak/Tukk-Tak_BE)
 `Java 17` · `Spring Boot` · `MySQL` · `MongoDB` · `Redis`
 
-- 사이트·배포 관리, 구독/결제, 커뮤니티 기능을 갖춘 서비스
+> 코드를 몰라도 AI 초안과 블록 편집으로 가게 소개 페이지를 만들고 배포하는 서비스  
+> 2026.09 ~ 2026.12 · FE 2명, BE 2명
+
+- AI 초안 생성, 사이트 편집·배포, 구독/결제, 커뮤니티, 실시간 알림 제공
+- **담당** : 팀장 · DBA / AI 초안 생성, 사이트 저장, 커뮤니티, 알림, FAQ
+
+**주요 작업**
+- **AI 초안 품질 개선** : 프롬프트 규칙과 서버 후처리를 적용해 입력에 없는 가격 생성 10/10 → 0/11
+- **AI 초안 비동기 생성** : 429·503 오류 재시도, 생성 성공 시에만 횟수 차감
+- **저장 한도 동시성 해결** : 비관적 락 적용, 남은 1자리에 동시 요청 50개 시 생성 10건 → 1건
+- **실시간 알림** : SSE와 이벤트 기반으로 커밋 이후 발송, 댓글·좋아요 알림 묶음 처리
+- **DB 마이그레이션** : Flyway 파일명을 날짜·시간 기준으로 정해 DDL 충돌 0건
+- **저장 비용 절감** : S3 Intelligent-Tiering 수명 주기 규칙 적용
+<br>
+<br>
 
 ## `$ cat history.md`
-
-| 구분 | 내용 |
-|---|---|
-| 🎓 Education | 을지대학교 의료IT학과 (2027.02 졸업예정) |
-| 🦁 Activity | 멋쟁이사자처럼 13기 · 14기 |
-| 📜 Certificate | SQLD · 정보처리기사 · 컴퓨터활용능력 2급 · ITQ |
+<table>
+  <tbody>
+    <tr>
+      <th width="220">구분</th>
+      <th width="680">내용</th>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>🎓 Education</td>
+      <td>을지대학교 의료IT학과 (2027.02 졸업예정)</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>🦁 Activity</td>
+      <td>• 멋쟁이사자처럼 13기 · 14기 프론트엔드 트랙/운영진<br>• 생성형 AI 기반 FE·BE 협업 과정 백엔드 트랙 수료<br>• SFC YOUTH CREW 8기 서포터즈</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>📜 Certificate</td>
+      <td>SQLD · 정보처리기사 · 컴퓨터활용능력 2급 · ITQ</td>
+    </tr>
+  </tbody>
+</table>
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:7ec961&height=100&section=footer" width="100%" />
