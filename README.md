@@ -20,13 +20,17 @@
 ## `$ cat about.md`
 
 안녕하세요, 백엔드 개발자 **임수영**입니다.
-기능을 만드는 데서 끝내지 않고, **로그와 지표로 확인하면서 개선하는 것**을 중요하게 생각합니다.
+
+기능을 만드는 데서 끝내지 않고, **로그와 지표로 확인하면서 개선하는 것**을 중요하게 생각합니다.  
+돌아가는 코드에 만족하기보다 요청이 몰리거나 외부 API가 실패하는 상황에서도 제대로 동작하는지 살핍니다.  
+문제를 고친 뒤에는 전후를 수치로 비교해 정말 나아졌는지 확인합니다.  
+배포와 모니터링, 보안까지 서비스를 운영하는 데 필요한 일을 함께 고민합니다.
 
 ```yaml
 name   : 임수영 (Lim Soo Young)
-role   : Backend Developer @ NplusLab
-focus  : 인증/인가 · 결제/주문 · 성능 개선 · 모니터링
-stack  : Java · Spring Boot · JPA · MySQL · Redis · Docker · AWS
+role   : Backend Developer 
+focus  : API·DB 설계 · 안정성과 동시성 · 인증·인가 · 보안 · 배포와 운영
+stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AWS · GitHub Actions · Prometheus · Grafana
 ```
 <br>
 <br>
