@@ -11,6 +11,7 @@
 ![SQLD](https://img.shields.io/badge/SQLD-Certified-7ec961?style=flat-square)
 
 [![Blog](https://img.shields.io/badge/TECH_BLOG-Just_keep_coding-161b22?style=for-the-badge&logo=tistory&logoColor=white&labelColor=FF5A4A)](https://super-developer-sy.tistory.com)
+[![Email](https://img.shields.io/badge/EMAIL-sooyoung040927@gmail.com-161b22?style=for-the-badge&logo=gmail&logoColor=white&labelColor=7ec961)](mailto:sooyoung040927@gmail.com)
 
 </div>
 <br>
@@ -124,7 +125,7 @@ stack  : Java · Spring Boot · JPA · MySQL · Redis · Docker · AWS
   <tbody>
     <tr>
       <td>📜 Certificate</td>
-      <td>SQLD · 정보처리기사 · 컴퓨터활용능력 2급 · ITQ</td>
+      <td>SQLD · 정보처리기사 · 컴퓨터활용능력 2급 · ITQ · 토익895</td>
     </tr>
   </tbody>
 </table>
