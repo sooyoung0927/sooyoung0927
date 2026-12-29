@@ -49,7 +49,10 @@ stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AW
 
 ## `$ git log --projects`
 
+<br>
+
 ### 🏙️ [MomoCity](https://github.com/MoMoFighters/BACK-Fighters)
+
 `Java` · `Spring Boot` · `JPA` · `MySQL` · `Redis` · `AWS` · `Docker` · `GitHub Actions`
 
 > 게임 요소를 더해 학습을 이어가게 하는 학습 플랫폼(LXP)  
@@ -58,17 +61,62 @@ stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AW
 - 강의 수강, 포인트, 상점, 구독 결제, 관리자 기능 제공
 - **담당** : BE PM / 인증·인가, 유저, 상점, 주문, 결제
 
-**주요 작업**
-- **인증·인가** : JWT + Redis 기반 토큰 관리, 카카오·구글·네이버 소셜 로그인
-- **결제 안정성** : PortOne 웹훅과 Redis 분산 락으로 중복 확정 방지
-- **강사 일괄 승인 개선** : 벌크 UPDATE로 재설계해 쿼리 수 70~98% 감소, p95 55% 감소
-- **관리자 회원 목록 개선** : Redis 캐싱으로 p95 약 70ms → 54ms
-- **배포 구조 개선** : 서버 직접 빌드를 ECR 이미지 pull 방식으로 전환해 롤백 가능하게 변경
-- **관측 기준 수립** : 팀 로깅·메트릭 기준 정의
+#### 🗺️ Architecture
 
-<hr>
+```mermaid
+flowchart LR
+    Client["Web Client"]
+    GHA["GitHub Actions"] --> ECR["AWS ECR"]
+
+    subgraph Backend["Backend 서버"]
+        App["Spring Boot"]
+        Redis[("Redis")]
+    end
+
+    subgraph Monitor["Monitoring 서버"]
+        Prometheus --> Grafana
+        Loki --> Grafana
+    end
+
+    Client -->|"REST / STOMP / SSE"| App
+    Client -->|"Signed URL"| CF["CloudFront"] --> S3[("S3")]
+    ECR -->|"이미지 pull"| Backend
+    App --> Redis
+    App --> RDS[("RDS MySQL")]
+    App --> S3
+    App --> Ext["PortOne · Gemini<br/>OAuth · Google Drive"]
+    App --> AI["momo-ai (FastAPI)"]
+    Prometheus -->|"메트릭"| App
+    App -->|"로그"| Loki
+```
+
+#### 📈 성과
+
+| 개선 항목 | 결과 |
+| :--- | :---: |
+| 강사 일괄 승인 쿼리 수 | **70~98% 감소** |
+| 강사 일괄 승인 p95 | **55% 감소** |
+| 관리자 회원 목록 p95 | **약 70ms → 54ms** |
+
+#### 🔧 주요 작업
+
+| 영역 | 내용 |
+| :--- | :--- |
+| **인증·인가** | JWT + Redis 기반 토큰 관리, 카카오·구글·네이버 소셜 로그인 |
+| **결제 안정성** | PortOne 웹훅과 Redis 분산 락으로 중복 확정 방지 |
+| **강사 일괄 승인 개선** | 벌크 UPDATE로 재설계해 쿼리 수 70~98% 감소, p95 55% 감소 |
+| **관리자 회원 목록 개선** | Redis 캐싱으로 p95 약 70ms → 54ms |
+| **배포 구조 개선** | 서버 직접 빌드를 ECR 이미지 pull 방식으로 전환해 롤백 가능하게 변경 |
+| **관측 기준 수립** | 팀 로깅·메트릭 기준 정의 |
+
+<br>
+
+---
+
+<br>
 
 ### 🦒 [Campflow](https://github.com/Ohgiraffer/Ohgiraffer_BE)
+
 `Java 17` · `Spring Boot` · `JPA` · `MySQL` · `Redis` · `AWS` · `Docker` · `GitHub Actions`
 
 > 여러 도구에 흩어진 부트캠프 운영 업무를 한곳에서 처리하는 그룹웨어  
@@ -77,17 +125,61 @@ stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AW
 - 출결, 결재, 상담, 평가, 알림, 챗봇 등 운영 기능 통합
 - **담당** : 인증·인가, 사용자, 부트캠프 설정, 출결, 상담, 공통 인프라, 배포
 
-**주요 작업**
-- **보안 아키텍처 설계** : STRIDE로 위협을 식별하고 DREAD로 우선순위를 정해 설계, CIA Triad로 결과 점검
-- **보안 적용** : AAA(인증·인가·감사) 기반 접근 통제, 비밀번호 bcrypt 해시, 민감정보 AES-128 암호화
-- **인증 정책** : 1일 1로그인, 로그인 5회 실패 시 15분 계정 잠금
-- **사용자 일괄 등록** : 구글 시트 URL로 행별 검증과 미리보기 후 등록
-- **출결·상담** : 캐싱 기반 출결 대시보드, AI 상담 요약, 미처리 상담 자동 취소
-- **배포·관측** : 개발 전에 자동 배포 구조를 먼저 구축, Prometheus·Loki·Grafana 모니터링
+#### 🗺️ Architecture
 
-<hr>
+```mermaid
+flowchart LR
+    Client["Web Client"]
+    GHA["GitHub Actions"] --> ECR["AWS ECR"]
+
+    subgraph Backend["Backend 서버"]
+        App["Spring Boot"]
+        Redis[("Redis")]
+        Promtail["Promtail"]
+    end
+
+    subgraph Monitor["Monitoring 서버"]
+        Prometheus --> Grafana
+        Loki --> Grafana
+    end
+
+    Client -->|"REST / SSE"| App
+    ECR -->|"이미지 pull"| App
+    App --> Redis
+    App --> DB[("MySQL")]
+    App --> S3[("S3")]
+    App --> Ext["Gemini · Sendbird<br/>Notion · Google API"]
+    Prometheus -->|"메트릭"| App
+    Promtail -->|"로그"| Loki
+    Grafana -->|"알럿"| AIOps["AIOps 중계서버"] --> Slack["Slack"]
+```
+
+#### 🛡️ 보안 설계 흐름
+
+```mermaid
+flowchart LR
+    A["STRIDE<br/>위협 식별"] --> B["DREAD<br/>우선순위"] --> C["설계·적용<br/>AAA · bcrypt · AES-128"] --> D["CIA Triad<br/>결과 점검"]
+```
+
+#### 🔧 주요 작업
+
+| 영역 | 내용 |
+| :--- | :--- |
+| **보안 아키텍처 설계** | STRIDE로 위협을 식별하고 DREAD로 우선순위를 정해 설계, CIA Triad로 결과 점검 |
+| **보안 적용** | AAA(인증·인가·감사) 기반 접근 통제, 비밀번호 bcrypt 해시, 민감정보 AES-128 암호화 |
+| **인증 정책** | 1일 1로그인, 로그인 5회 실패 시 15분 계정 잠금 |
+| **사용자 일괄 등록** | 구글 시트 URL로 행별 검증과 미리보기 후 등록 |
+| **출결·상담** | 캐싱 기반 출결 대시보드, AI 상담 요약, 미처리 상담 자동 취소 |
+| **배포·관측** | 개발 전에 자동 배포 구조를 먼저 구축, Prometheus·Loki·Grafana 모니터링 |
+
+<br>
+
+---
+
+<br>
 
 ### 🔨 [Tukk-Tak](https://github.com/Tukk-Tak/Tukk-Tak_BE)
+
 `Java 17` · `Spring Boot` · `MySQL` · `MongoDB` · `Redis`
 
 > 코드를 몰라도 AI 초안과 블록 편집으로 가게 소개 페이지를 만들고 배포하는 서비스  
@@ -96,13 +188,67 @@ stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AW
 - AI 초안 생성, 사이트 편집·배포, 구독/결제, 커뮤니티, 실시간 알림 제공
 - **담당** : 팀장 · DBA / AI 초안 생성, 사이트 저장, 커뮤니티, 알림, FAQ
 
-**주요 작업**
-- **AI 초안 품질 개선** : 프롬프트 규칙과 서버 후처리를 적용해 입력에 없는 가격 생성 10/10 → 0/11
-- **AI 초안 비동기 생성** : 429·503 오류 재시도, 생성 성공 시에만 횟수 차감
-- **저장 한도 동시성 해결** : 비관적 락 적용, 남은 1자리에 동시 요청 50개 시 생성 10건 → 1건
-- **실시간 알림** : SSE와 이벤트 기반으로 커밋 이후 발송, 댓글·좋아요 알림 묶음 처리
-- **DB 마이그레이션** : Flyway 파일명을 날짜·시간 기준으로 정해 DDL 충돌 0건
-- **저장 비용 절감** : S3 Intelligent-Tiering 수명 주기 규칙 적용
+#### 🗺️ Architecture
+
+```mermaid
+flowchart LR
+    Client["Web Client"]
+    GHA["GitHub Actions"] -->|"JAR 배포 · 실패 시 롤백"| App
+
+    subgraph EC2["AWS EC2"]
+        App["Spring Boot"]
+    end
+
+    subgraph Data["Data"]
+        MySQL[("MySQL<br/>회원·결제·커뮤니티")]
+        Mongo[("MongoDB<br/>사이트·AI 초안")]
+        Redis[("Redis<br/>토큰·락")]
+    end
+
+    Client -->|"REST / SSE"| App
+    Client -->|"이미지"| CF["CloudFront"] --> S3[("S3")]
+    App --> MySQL
+    App --> Mongo
+    App --> Redis
+    App --> S3
+    App --> Ext["Gemini · 토스페이먼츠<br/>카카오페이 · 국세청 API"]
+    Prometheus -->|"메트릭"| App
+    Prometheus --> Grafana
+```
+
+#### ⚡ AI 초안 비동기 생성
+
+```mermaid
+sequenceDiagram
+    participant C as 클라이언트
+    participant S as 서버
+    participant G as Gemini
+
+    C->>S: 초안 생성 요청
+    S-->>C: 202 Accepted
+    S->>G: 커밋 후 비동기 호출 (최대 3회 시도)
+    G-->>S: 테마 + 블록 JSON
+    S-->>C: 완료 / 실패 알림 (SSE)
+```
+
+#### 📈 성과
+
+| 개선 항목 | Before | After |
+| :--- | :---: | :---: |
+| 입력에 없는 가격 생성 | 10/10 | **0/11** |
+| 남은 1자리에 동시 요청 50개 시 생성 | 10건 | **1건** |
+
+#### 🔧 주요 작업
+
+| 영역 | 내용 |
+| :--- | :--- |
+| **AI 초안 품질 개선** | 프롬프트 규칙과 서버 후처리를 적용해 입력에 없는 가격 생성 10/10 → 0/11 |
+| **AI 초안 비동기 생성** | 429·503 오류 재시도, 생성 성공 시에만 횟수 차감 |
+| **저장 한도 동시성 해결** | 비관적 락 적용, 남은 1자리에 동시 요청 50개 시 생성 10건 → 1건 |
+| **실시간 알림** | SSE와 이벤트 기반으로 커밋 이후 발송, 댓글·좋아요 알림 묶음 처리 |
+| **DB 마이그레이션** | Flyway 파일명을 날짜·시간 기준으로 정해 DDL 충돌 0건 |
+| **저장 비용 절감** | S3 Intelligent-Tiering 수명 주기 규칙 적용 |
+
 <br>
 <br>
 
