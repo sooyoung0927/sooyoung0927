@@ -191,9 +191,9 @@ flowchart LR
 #### 🗺️ Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     Client["Web Client"]
-    GHA["GitHub Actions"] -->|"JAR 배포 · 실패 시 롤백"| App
+    GHA["GitHub Actions"]
 
     subgraph EC2["AWS EC2"]
         App["Spring Boot"]
@@ -207,13 +207,14 @@ flowchart LR
 
     Client -->|"REST / SSE"| App
     Client -->|"이미지"| CF["CloudFront"] --> S3[("S3")]
+    GHA -->|"JAR 배포 · 실패 시 롤백"| App
+    Prometheus -->|"메트릭"| App
+    Prometheus --> Grafana
     App --> MySQL
     App --> Mongo
     App --> Redis
     App --> S3
     App --> Ext["Gemini · 토스페이먼츠<br/>카카오페이 · 국세청 API"]
-    Prometheus -->|"메트릭"| App
-    Prometheus --> Grafana
 ```
 
 #### ⚡ AI 초안 비동기 생성
