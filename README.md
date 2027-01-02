@@ -61,6 +61,14 @@ stack  : Java · Spring Boot · JPA · MySQL · MongoDB · Redis · Docker · AW
 - 강의 수강, 포인트, 상점, 구독 결제, 관리자 기능 제공
 - **담당** : BE PM / 인증·인가, 유저, 상점, 주문, 결제
 
+#### 📝 기술 블로그
+
+| 주제 | 글 |
+| :--- | :--- |
+| **인증·인가 / user** | [이벤트 스토밍과 클린 아키텍처 기반으로 구현한 LMS](https://super-developer-sy.tistory.com/17) |
+| **성능 개선·모니터링** | [성능 개선&모니터링 구조 설계](https://super-developer-sy.tistory.com/25) |
+| **배포·운영** | [배포 및 운영](https://super-developer-sy.tistory.com/28) |
+
 #### 🗺️ Architecture
 
 ```mermaid
@@ -125,6 +133,15 @@ flowchart LR
 - 출결, 결재, 상담, 평가, 알림, 챗봇 등 운영 기능 통합
 - **담당** : 인증·인가, 사용자, 부트캠프 설정, 출결, 상담, 공통 인프라, 배포
 
+#### 📝 기술 블로그
+
+| 주제 | 글 |
+| :--- | :--- |
+| **프로젝트 개요** | [부트캠프 운영을 위한 그룹웨어 : Campflow](https://super-developer-sy.tistory.com/34) |
+| **담당 기능** | [담당 기능과 기술적 선택](https://super-developer-sy.tistory.com/35) |
+| **관측** | [관측 인프라 구축](https://super-developer-sy.tistory.com/36) |
+| **보안** | [보안 인프라 설계와 구현](https://super-developer-sy.tistory.com/37) |
+
 #### 🗺️ Architecture
 
 ```mermaid
@@ -187,6 +204,13 @@ flowchart LR
 
 - AI 초안 생성, 사이트 편집·배포, 구독/결제, 커뮤니티, 실시간 알림 제공
 - **담당** : 팀장 · DBA / AI 초안 생성, 사이트 저장, 커뮤니티, 알림, FAQ
+
+#### 📝 기술 블로그
+
+| 주제 | 글 |
+| :--- | :--- |
+| **프로젝트 개요** | [코드 없이 만드는 소상공인 홈페이지 제작 플랫폼 : 뚝딱](https://super-developer-sy.tistory.com/45) |
+| **담당 기능** | [담당 기능과 기술적 선택](https://super-developer-sy.tistory.com/46) |
 
 #### 🗺️ Architecture
 
